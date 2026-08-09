@@ -1,0 +1,287 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Georgia", "Times New Roman", serif;
+    color: #2c2c2c;
+    background-color: #f9f7f4;
+    line-height: 1.7;
+    font-size: 17px;
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 260px;
+    padding: 48px 32px 32px;
+    border-right: 1px solid #e4dfd8;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: #f9f7f4;
+}
+
+.sidebar-top {
+    display: flex;
+    flex-direction: column;
+}
+
+.violin-img {
+    width: 36px;
+    height: auto;
+    margin-bottom: 28px;
+    opacity: 0.8;
+}
+
+.sidebar h1 {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    margin-bottom: 4px;
+    color: #1a1a1a;
+}
+
+.tagline {
+    font-size: 13px;
+    color: #777;
+    margin-bottom: 36px;
+}
+
+nav {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #888;
+    font-size: 14px;
+    letter-spacing: 0.3px;
+    transition: color 0.15s ease;
+    cursor: pointer;
+}
+
+.nav-link:hover {
+    color: #1a1a1a;
+}
+
+.nav-link.active {
+    color: #1a1a1a;
+    font-weight: 600;
+}
+
+/* Contact in sidebar */
+
+.sidebar-bottom {
+    padding-top: 20px;
+    border-top: 1px solid #e4dfd8;
+}
+
+.contact-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #999;
+    margin-bottom: 6px;
+}
+
+.contact-link {
+    font-size: 13px;
+    color: #444;
+    text-decoration: none;
+    word-break: break-all;
+    line-height: 1.5;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 1px;
+    transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.contact-link:hover {
+    color: #1a1a1a;
+    border-color: #1a1a1a;
+}
+
+/* Main content */
+
+main {
+    margin-left: 260px;
+    flex: 1;
+    padding: 56px 60px 80px;
+    max-width: 780px;
+}
+
+/* Tab switching */
+
+.tab-content {
+    display: none;
+    opacity: 0;
+    transform: translateY(6px);
+}
+
+.tab-content.active {
+    display: block;
+    animation: fadeIn 0.3s ease forwards;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Sections */
+
+h2 {
+    font-size: 16px;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 24px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #ddd;
+    color: #333;
+}
+
+h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a1a1a;
+}
+
+#about p {
+    font-size: 15px;
+    color: #444;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+.education {
+    margin-top: 32px;
+}
+
+.education h3 {
+    font-size: 14px;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.education p {
+    font-size: 14px;
+    margin-bottom: 2px;
+}
+
+.item {
+    margin-bottom: 28px;
+}
+
+.item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 2px;
+}
+
+.date {
+    font-size: 13px;
+    color: #888;
+    font-style: italic;
+    white-space: nowrap;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 6px;
+}
+
+ul {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 4px;
+}
+
+section ul li {
+    position: relative;
+    padding-left: 14px;
+    margin-bottom: 4px;
+    font-size: 14px;
+    color: #444;
+}
+
+section ul li::before {
+    content: "\2022";
+    position: absolute;
+    left: 0;
+    color: #aaa;
+}
+
+.repertoire-list li {
+    margin-bottom: 10px;
+    font-size: 14px;
+    break-inside: avoid;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+    body {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #e4dfd8;
+        padding: 24px 20px;
+    }
+
+    .violin-img {
+        width: 28px;
+        margin-bottom: 16px;
+    }
+
+    .sidebar h1 {
+        font-size: 18px;
+    }
+
+    .tagline {
+        margin-bottom: 20px;
+    }
+
+    nav {
+        flex-direction: row;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+
+    .sidebar-bottom {
+        margin-top: 20px;
+    }
+
+    main {
+        margin-left: 0;
+        padding: 32px 20px 60px;
+    }
+
+    .item-header {
+        flex-direction: column;
+        gap: 2px;
+    }
+}

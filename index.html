@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Makayla Coleman</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="sidebar-top">
+            <img src="violin.png" alt="Violin" class="violin-img">
+            <h1>Makayla Coleman</h1>
+            <p class="tagline">Violinist and Music Educator</p>
+            <nav>
+                <a href="#" class="nav-link active" data-section="about">About</a>
+                <a href="#" class="nav-link" data-section="teaching">Teaching</a>
+                <a href="#" class="nav-link" data-section="performance">Performance</a>
+                <a href="#" class="nav-link" data-section="repertoire">Repertoire</a>
+            </nav>
+        </div>
+        <div class="sidebar-bottom">
+            <p class="contact-label">Get in touch</p>
+            <a href="mailto:coleman.makayla.d@gmail.com" class="contact-link">coleman.makayla.d@gmail.com</a>
+        </div>
+    </aside>
+
+    <main>
+        <section id="about" class="tab-content active">
+            <h2>About</h2>
+            <p>
+                I'm a violinist and music teacher based in Denton, Texas, studying at the
+                University of North Texas. I perform with the UNT Concert Orchestra and
+                teach private lessons in violin, viola, and piano. I enjoy working with
+                students of various backgrounds and meeting them where they are.
+            </p>
+            <div class="education">
+                <h3>Education</h3>
+                <p><strong>University of North Texas</strong></p>
+                <p>B.A. in Music, Concert Orchestra / Expected May 2027</p>
+            </div>
+        </section>
+
+        <section id="teaching" class="tab-content">
+            <h2>Teaching</h2>
+
+            <div class="item">
+                <div class="item-header">
+                    <h3>Private Lesson Teacher</h3>
+                    <span class="date">June 2026 - Present</span>
+                </div>
+                <p class="subtitle">Violin, Viola / Denton, TX</p>
+                <ul>
+                    <li>Teach private violin and viola lessons to students ages 8 through adulthood.</li>
+                    <li>Develop individualized lessons focused on technique, intonation, rhythm, and expression.</li>
+                </ul>
+            </div>
+
+            <div class="item">
+                <div class="item-header">
+                    <h3>Notewise Music Academy</h3>
+                    <span class="date">March 2026 - August 2026</span>
+                </div>
+                <p class="subtitle">Violin, Viola, Piano / Denton, TX</p>
+                <ul>
+                    <li>Taught private lessons to 15 students weekly, ages 5 through adulthood.</li>
+                    <li>Used Suzuki, Essential Elements, and Piano Adventures methods adapted to each student.</li>
+                    <li>Tracked progress and provided feedback to students and parents.</li>
+                </ul>
+            </div>
+
+            <div class="item">
+                <div class="item-header">
+                    <h3>Bach to Rock</h3>
+                    <span class="date">May 2023 - August 2023</span>
+                </div>
+                <p class="subtitle">Violin, Viola, Piano / Frisco, TX</p>
+                <ul>
+                    <li>Taught private lessons to five students weekly.</li>
+                    <li>Organized lesson schedules and recitals.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="performance" class="tab-content">
+            <h2>Performance</h2>
+
+            <div class="item">
+                <div class="item-header">
+                    <h3>UNT Concert Orchestra</h3>
+                    <span class="date">August 2025 - Present</span>
+                </div>
+                <p class="subtitle">Violin / Denton, TX</p>
+                <ul>
+                    <li>Rehearse and practice up to 20 hours weekly with up to 75 members.</li>
+                    <li>Perform in full symphonic and chamber-opera settings.</li>
+                    <li>Perform multi-movement works averaging one hour.</li>
+                </ul>
+            </div>
+
+            <div class="item">
+                <div class="item-header">
+                    <h3>North Texas Symphony Orchestra</h3>
+                    <span class="date">March 2026 - May 2026</span>
+                </div>
+                <p class="subtitle">Violin / Keller, TX</p>
+                <ul>
+                    <li>Rehearsed weekly with over 100 musicians.</li>
+                    <li>Performed large-scale orchestral works.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="repertoire" class="tab-content">
+            <h2>Selected Repertoire</h2>
+            <ul class="repertoire-list">
+                <li><strong>Mahler</strong> / Symphony No. 2</li>
+                <li><strong>Zimmer</strong> / Symphonic Suite from Interstellar</li>
+                <li><strong>Shostakovich</strong> / Symphony No. 9</li>
+                <li><strong>Beethoven</strong> / Concerto for Piano, Violin, and Cello</li>
+                <li><strong>Tchaikovsky</strong> / Piano Concerto No. 1 in B-flat Major</li>
+                <li><strong>Respighi</strong> / Pines of Rome</li>
+                <li><strong>Sibelius</strong> / Finlandia</li>
+                <li><strong>Strauss</strong> / Tod und Verklarung</li>
+                <li><strong>Debussy</strong> / Premiere Rhapsodie</li>
+                <li><strong>Schubert</strong> / Overture to Rosamunde</li>
+                <li><strong>Weber</strong> / Overture to Oberon</li>
+                <li><strong>Handel</strong> / Alcina</li>
+            </ul>
+        </section>
+    </main>
+
+    <script>
+        document.querySelectorAll('.nav-link').forEach(function(link) {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('.nav-link').forEach(function(l) {
+                    l.classList.remove('active');
+                });
+                document.querySelectorAll('.tab-content').forEach(function(s) {
+                    s.classList.remove('active');
+                });
+                this.classList.add('active');
+                document.getElementById(this.dataset.section).classList.add('active');
+            });
+        });
+    </script>
+
+</body>
+</html>
