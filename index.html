@@ -1,181 +1,540 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Makayla Coleman</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
 
-    <aside class="sidebar">
-        <div class="sidebar-top">
-            <img src="violin.png" alt="Violin" class="violin-img">
-            <h1>Makayla Coleman</h1>
-            <p class="tagline">Violinist and Music Educator</p>
-            <nav>
-                <a href="#" class="nav-link active" data-section="about">About</a>
-                <a href="#" class="nav-link" data-section="teaching">Teaching</a>
-                <a href="#" class="nav-link" data-section="performance">Performance</a>
-                <a href="#" class="nav-link" data-section="repertoire">Repertoire</a>
-            </nav>
-        </div>
-        <div class="sidebar-bottom">
-            <p class="contact-label">Get in touch</p>
-            <a href="mailto:coleman.makayla.d@gmail.com" class="contact-link">coleman.makayla.d@gmail.com</a>
-        </div>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Makayla Coleman</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Georgia, 'Times New Roman', Times, serif;
+      line-height: 1.5;
+      color: #111;
+      background: #fdfcfa;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 32px;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 20px 40px;
+    }
+
+    .sidebar-left {
+      position: sticky;
+      top: 24px;
+      align-self: start;
+      height: calc(100vh - 48px);
+      overflow: auto;
+      padding: 16px 14px;
+      border-right: 1px solid #e6e6e6;
+    }
+
+    .sidebar-title {
+      font-family: Georgia, 'Times New Roman', Times, serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e6e6e6;
+    }
+
+    .sidebar-subtitle {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      font-size: 0.75rem;
+      color: #666;
+      margin: 16px 0 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .sidebar-nav {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .sidebar-nav li {
+      margin: 4px 0;
+    }
+
+    .sidebar-nav a {
+      text-decoration: none;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      font-size: 0.9rem;
+      color: #444;
+      display: block;
+      padding: 4px 8px;
+      border-radius: 4px;
+      transition: color 0.15s ease, background 0.15s ease;
+      cursor: pointer;
+    }
+
+    .sidebar-nav a:hover {
+      color: #111;
+      background: #f5f5f5;
+    }
+
+    .sidebar-nav a.active {
+      color: #111;
+      font-weight: 600;
+    }
+
+    .rule {
+      height: 1px;
+      background: #e6e6e6;
+      margin: 16px 0;
+    }
+
+    .main {
+      min-width: 0;
+      max-width: 720px;
+    }
+
+    /* Page sections */
+    .page-section {
+      display: none;
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    .page-section.active {
+      display: block;
+      animation: fadeInUp 0.25s ease forwards;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Hero */
+    .hero {
+      padding: 16px 0 0;
+    }
+
+    .hero-image {
+      width: 72px;
+      height: auto;
+      margin: 0 0 14px;
+      opacity: 0.8;
+    }
+
+    .hero h1 {
+      font-size: 1.8rem;
+      color: #111;
+      margin-bottom: 6px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .hero .dek {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      font-size: 0.92rem;
+      color: #444;
+      margin-bottom: 12px;
+    }
+
+    /* Sections */
+    .section {
+      padding: 20px 0;
+    }
+
+    .section h2 {
+      font-size: 1.3rem;
+      color: #111;
+      margin-bottom: 12px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .section h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      margin-top: 20px;
+      color: #333;
+    }
+
+    /* About */
+    .about-text {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      font-size: 0.92rem;
+      color: #333;
+      line-height: 1.7;
+    }
+
+    .about-text p {
+      margin-bottom: 8px;
+    }
+
+    /* Highlights */
+    .highlights {
+      display: flex;
+      gap: 32px;
+      margin-top: 20px;
+      padding: 16px 0;
+      border-top: 1px solid #f0f0f0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .highlight-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .highlight-number {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #111;
+    }
+
+    .highlight-label {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      font-size: 0.72rem;
+      color: #666;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Experience items */
+    .experience-card {
+      padding: 12px 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .experience-card:last-child {
+      border-bottom: none;
+    }
+
+    .experience-card h3 {
+      color: #111;
+      margin: 0 0 2px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-family: Georgia, 'Times New Roman', Times, serif;
+    }
+
+    .experience-card .meta {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      font-size: 0.84rem;
+      color: #666;
+      margin-bottom: 6px;
+    }
+
+    .experience-card ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .experience-card ul li {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      font-size: 0.88rem;
+      color: #555;
+      line-height: 1.5;
+      margin-bottom: 3px;
+      padding-left: 12px;
+      position: relative;
+    }
+
+    .experience-card ul li::before {
+      content: "\2022";
+      position: absolute;
+      left: 0;
+      color: #bbb;
+    }
+
+    /* Repertoire */
+    .repertoire-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .repertoire-list li {
+      padding: 6px 0;
+      border-bottom: 1px solid #f0f0f0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      font-size: 0.9rem;
+      color: #333;
+    }
+
+    .repertoire-list li:last-child {
+      border-bottom: none;
+    }
+
+    .repertoire-list .composer {
+      font-weight: 600;
+    }
+
+    .repertoire-list .work {
+      color: #555;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 24px 0 0;
+      margin-top: 24px;
+      border-top: 1px solid #e6e6e6;
+    }
+
+    .footer p {
+      color: #888;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      font-size: 0.84rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .layout {
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding: 16px 16px 32px;
+      }
+
+      .sidebar-left {
+        position: static;
+        height: auto;
+        overflow: visible;
+        border-right: none;
+        border-bottom: 1px solid #e6e6e6;
+        padding: 12px 0 16px;
+        margin-bottom: 16px;
+      }
+
+      .main {
+        max-width: 100%;
+      }
+
+      .highlights {
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="layout">
+    <aside class="sidebar-left" aria-label="Site navigation">
+      <div class="sidebar-title">Makayla Coleman</div>
+      <div class="sidebar-subtitle">Navigate</div>
+      <ul class="sidebar-nav">
+        <li><a href="#home" data-page="home" class="active">Home</a></li>
+        <li><a href="#teaching" data-page="teaching">Teaching</a></li>
+        <li><a href="#performance" data-page="performance">Performance</a></li>
+        <li><a href="#repertoire" data-page="repertoire">Repertoire</a></li>
+      </ul>
+      <div class="rule"></div>
+      <div class="sidebar-subtitle">Contact</div>
+      <ul class="sidebar-nav">
+        <li><a href="mailto:coleman.makayla.d@gmail.com">Email</a></li>
+      </ul>
     </aside>
 
-    <main>
-        <section id="about" class="tab-content active">
-            <h2>About</h2>
-            <p>
-                I'm a violinist and music educator based in Denton, Texas. I currently
-                perform with the UNT Concert Orchestra and the North Texas Symphony
-                Orchestra, and I teach private lessons in violin, viola, and piano to
-                students of all ages.
-            </p>
-            <p>
-                I've performed repertoire ranging from Mahler and Shostakovich symphonies
-                to Beethoven concertos and full-length chamber operas, regularly preparing
-                hour-long programs under professional concert conditions. As a teacher,
-                I've worked with over 20 students weekly across three studios, using
-                methods like Suzuki and Essential Elements tailored to each individual.
-            </p>
-            <p>
-                I enjoy working with students of various backgrounds and meeting them
-                where they are. Whether someone is picking up the instrument for the
-                first time or preparing for an audition, I focus on building strong
-                fundamentals and keeping things practical.
-            </p>
+    <main class="main">
 
-            <div class="highlights">
-                <div class="highlight-item">
-                    <span class="highlight-number">3+</span>
-                    <span class="highlight-label">Years teaching experience</span>
-                </div>
-                <div class="highlight-item">
-                    <span class="highlight-number">20+</span>
-                    <span class="highlight-label">Students taught weekly</span>
-                </div>
-                <div class="highlight-item">
-                    <span class="highlight-number">12+</span>
-                    <span class="highlight-label">Major works performed</span>
-                </div>
-            </div>
-
-            <div class="education">
-                <h3>Education</h3>
-                <p><strong>University of North Texas</strong></p>
-                <p>B.A. in Music, Concert Orchestra / Expected May 2027</p>
-                <p class="coursework">Music Theory, Music Cultures of the World, Music History and Literature to 1750, Keyboard Skills, Jazz String Lab</p>
-            </div>
+      <!-- Home -->
+      <div id="home" class="page-section active">
+        <section class="hero">
+          <img src="violin.png" alt="Violin" class="hero-image">
+          <h1>Makayla Coleman</h1>
+          <div class="dek">Violinist &amp; Music Educator &middot; B.A. Music, University of North Texas</div>
         </section>
 
-        <section id="teaching" class="tab-content">
-            <h2>Teaching</h2>
-
-            <div class="item">
-                <div class="item-header">
-                    <h3>Private Lesson Teacher</h3>
-                    <span class="date">June 2026 - Present</span>
-                </div>
-                <p class="subtitle">Violin, Viola / Denton, TX</p>
-                <ul>
-                    <li>Teach private violin and viola lessons to students ages 8 through adulthood.</li>
-                    <li>Develop individualized lessons focused on technique, intonation, rhythm, and expression.</li>
-                </ul>
+        <section class="section">
+          <div class="about-text">
+            <p>I'm a violinist and music educator based in Denton, Texas. I currently perform with the UNT Concert Orchestra and the North Texas Symphony Orchestra, and I teach private lessons in violin, viola, and piano to students of all ages.</p>
+            <p>I've performed repertoire ranging from Mahler and Shostakovich symphonies to Beethoven concertos and full-length chamber operas, regularly preparing hour-long programs under professional concert conditions. As a teacher, I've worked with over 20 students weekly across three studios, using methods like Suzuki and Essential Elements tailored to each individual.</p>
+            <p>I enjoy working with students of various backgrounds and meeting them where they are. Whether someone is picking up the instrument for the first time or preparing for an audition, I focus on building strong fundamentals and keeping things practical.</p>
+          </div>
+          <div class="highlights">
+            <div class="highlight-item">
+              <span class="highlight-number">3+</span>
+              <span class="highlight-label">Years teaching</span>
             </div>
-
-            <div class="item">
-                <div class="item-header">
-                    <h3>Notewise Music Academy</h3>
-                    <span class="date">March 2026 - August 2026</span>
-                </div>
-                <p class="subtitle">Violin, Viola, Piano / Denton, TX</p>
-                <ul>
-                    <li>Taught private lessons to 15 students weekly, ages 5 through adulthood.</li>
-                    <li>Used Suzuki, Essential Elements, and Piano Adventures methods adapted to each student.</li>
-                    <li>Tracked progress and provided feedback to students and parents.</li>
-                </ul>
+            <div class="highlight-item">
+              <span class="highlight-number">20+</span>
+              <span class="highlight-label">Students weekly</span>
             </div>
-
-            <div class="item">
-                <div class="item-header">
-                    <h3>Bach to Rock</h3>
-                    <span class="date">May 2023 - August 2023</span>
-                </div>
-                <p class="subtitle">Violin, Viola, Piano / Frisco, TX</p>
-                <ul>
-                    <li>Taught private lessons to five students weekly.</li>
-                    <li>Organized lesson schedules and recitals.</li>
-                </ul>
+            <div class="highlight-item">
+              <span class="highlight-number">12+</span>
+              <span class="highlight-label">Major works performed</span>
             </div>
+          </div>
         </section>
 
-        <section id="performance" class="tab-content">
-            <h2>Performance</h2>
+        <footer class="footer">
+          <p>&copy; 2026 Makayla Coleman</p>
+        </footer>
+      </div>
 
-            <div class="item">
-                <div class="item-header">
-                    <h3>UNT Concert Orchestra</h3>
-                    <span class="date">August 2025 - Present</span>
-                </div>
-                <p class="subtitle">Violin / Denton, TX</p>
-                <ul>
-                    <li>Rehearse and practice up to 20 hours weekly with up to 75 members.</li>
-                    <li>Perform in full symphonic and chamber-opera settings.</li>
-                    <li>Perform multi-movement works averaging one hour.</li>
-                </ul>
-            </div>
-
-            <div class="item">
-                <div class="item-header">
-                    <h3>North Texas Symphony Orchestra</h3>
-                    <span class="date">March 2026 - May 2026</span>
-                </div>
-                <p class="subtitle">Violin / Keller, TX</p>
-                <ul>
-                    <li>Rehearsed weekly with over 100 musicians.</li>
-                    <li>Performed large-scale orchestral works.</li>
-                </ul>
-            </div>
+      <!-- Teaching -->
+      <div id="teaching" class="page-section">
+        <section class="hero">
+          <h1>Teaching</h1>
+          <div class="dek">Private instruction in violin, viola, and piano.</div>
         </section>
 
-        <section id="repertoire" class="tab-content">
-            <h2>Selected Repertoire</h2>
-            <ul class="repertoire-list">
-                <li><strong>Mahler</strong> / Symphony No. 2</li>
-                <li><strong>Zimmer</strong> / Symphonic Suite from Interstellar</li>
-                <li><strong>Shostakovich</strong> / Symphony No. 9</li>
-                <li><strong>Beethoven</strong> / Concerto for Piano, Violin, and Cello</li>
-                <li><strong>Tchaikovsky</strong> / Piano Concerto No. 1 in B-flat Major</li>
-                <li><strong>Respighi</strong> / Pines of Rome</li>
-                <li><strong>Sibelius</strong> / Finlandia</li>
-                <li><strong>Strauss</strong> / Tod und Verklarung</li>
-                <li><strong>Debussy</strong> / Premiere Rhapsodie</li>
-                <li><strong>Schubert</strong> / Overture to Rosamunde</li>
-                <li><strong>Weber</strong> / Overture to Oberon</li>
-                <li><strong>Handel</strong> / Alcina</li>
+        <section class="section">
+          <div class="experience-card">
+            <h3>Private Lesson Teacher</h3>
+            <div class="meta">Violin, Viola &middot; Denton, TX &middot; June 2026 - Present</div>
+            <ul>
+              <li>Teach private violin and viola lessons to students ages 8 through adulthood.</li>
+              <li>Develop individualized lessons focused on technique, intonation, rhythm, and expression.</li>
             </ul>
+          </div>
+
+          <div class="experience-card">
+            <h3>Notewise Music Academy</h3>
+            <div class="meta">Violin, Viola, Piano &middot; Denton, TX &middot; March 2026 - August 2026</div>
+            <ul>
+              <li>Taught private lessons to 15 students weekly, ages 5 through adulthood.</li>
+              <li>Used Suzuki, Essential Elements, and Piano Adventures methods adapted to each student.</li>
+              <li>Tracked progress and provided feedback to students and parents.</li>
+            </ul>
+          </div>
+
+          <div class="experience-card">
+            <h3>Bach to Rock</h3>
+            <div class="meta">Violin, Viola, Piano &middot; Frisco, TX &middot; May 2023 - August 2023</div>
+            <ul>
+              <li>Taught private lessons to five students weekly.</li>
+              <li>Organized lesson schedules and recitals.</li>
+            </ul>
+          </div>
         </section>
+      </div>
+
+      <!-- Performance -->
+      <div id="performance" class="page-section">
+        <section class="hero">
+          <h1>Performance</h1>
+          <div class="dek">Orchestral experience.</div>
+        </section>
+
+        <section class="section">
+          <div class="experience-card">
+            <h3>UNT Concert Orchestra</h3>
+            <div class="meta">Violin &middot; Denton, TX &middot; August 2025 - Present</div>
+            <ul>
+              <li>Rehearse and practice up to 20 hours weekly with up to 75 members.</li>
+              <li>Perform in full symphonic and chamber-opera settings.</li>
+              <li>Perform multi-movement works averaging one hour.</li>
+            </ul>
+          </div>
+
+          <div class="experience-card">
+            <h3>North Texas Symphony Orchestra</h3>
+            <div class="meta">Violin &middot; Keller, TX &middot; March 2026 - May 2026</div>
+            <ul>
+              <li>Rehearsed weekly with over 100 musicians.</li>
+              <li>Performed large-scale orchestral works.</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+
+      <!-- Repertoire -->
+      <div id="repertoire" class="page-section">
+        <section class="hero">
+          <h1>Selected Repertoire</h1>
+          <div class="dek">Works performed in concert.</div>
+        </section>
+
+        <section class="section">
+          <ul class="repertoire-list">
+            <li><span class="composer">Mahler</span> <span class="work">/ Symphony No. 2</span></li>
+            <li><span class="composer">Zimmer</span> <span class="work">/ Symphonic Suite from Interstellar</span></li>
+            <li><span class="composer">Shostakovich</span> <span class="work">/ Symphony No. 9</span></li>
+            <li><span class="composer">Beethoven</span> <span class="work">/ Concerto for Piano, Violin, and Cello</span></li>
+            <li><span class="composer">Tchaikovsky</span> <span class="work">/ Piano Concerto No. 1 in B-flat Major</span></li>
+            <li><span class="composer">Respighi</span> <span class="work">/ Pines of Rome</span></li>
+            <li><span class="composer">Sibelius</span> <span class="work">/ Finlandia</span></li>
+            <li><span class="composer">Strauss</span> <span class="work">/ Tod und Verklarung</span></li>
+            <li><span class="composer">Debussy</span> <span class="work">/ Premiere Rhapsodie</span></li>
+            <li><span class="composer">Schubert</span> <span class="work">/ Overture to Rosamunde</span></li>
+            <li><span class="composer">Weber</span> <span class="work">/ Overture to Oberon</span></li>
+            <li><span class="composer">Handel</span> <span class="work">/ Alcina</span></li>
+          </ul>
+        </section>
+      </div>
+
     </main>
+  </div>
 
-    <script>
-        document.querySelectorAll('.nav-link').forEach(function(link) {
-            link.addEventListener('click', function(e) {
-                e.preventDefault();
-                document.querySelectorAll('.nav-link').forEach(function(l) {
-                    l.classList.remove('active');
-                });
-                document.querySelectorAll('.tab-content').forEach(function(s) {
-                    s.classList.remove('active');
-                });
-                this.classList.add('active');
-                document.getElementById(this.dataset.section).classList.add('active');
-            });
+  <script>
+    (function () {
+      const navLinks = document.querySelectorAll('.sidebar-nav a[data-page]');
+      const sections = document.querySelectorAll('.page-section');
+
+      function showPage(pageId) {
+        sections.forEach(function (s) {
+          s.classList.remove('active');
         });
-    </script>
+        navLinks.forEach(function (l) {
+          l.classList.remove('active');
+        });
 
+        const target = document.getElementById(pageId);
+        if (target) {
+          target.classList.add('active');
+        }
+
+        navLinks.forEach(function (l) {
+          if (l.dataset.page === pageId) {
+            l.classList.add('active');
+          }
+        });
+
+        window.scrollTo(0, 0);
+      }
+
+      navLinks.forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          var page = this.dataset.page;
+          showPage(page);
+          history.pushState({ page: page }, '', '#' + page);
+        });
+      });
+
+      window.addEventListener('popstate', function (e) {
+        if (e.state && e.state.page) {
+          showPage(e.state.page);
+        } else {
+          var hash = window.location.hash.slice(1) || 'home';
+          showPage(hash);
+        }
+      });
+
+      var initialPage = window.location.hash.slice(1) || 'home';
+      showPage(initialPage);
+    })();
+  </script>
 </body>
+
 </html>
